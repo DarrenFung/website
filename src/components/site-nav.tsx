@@ -19,7 +19,12 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
-          <ButtonLink href="#contact" className="h-9 px-4">
+          <ButtonLink
+            href="#contact"
+            className="h-9 px-4"
+            data-umami-event="cta-click"
+            data-umami-event-location="nav"
+          >
             {site.contactLabel}
           </ButtonLink>
         </nav>

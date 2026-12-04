@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { umami } from "@/lib/analytics";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -58,6 +59,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        {umami.scriptUrl && umami.websiteId && (
+          <script
+            defer
+            src={umami.scriptUrl}
+            data-website-id={umami.websiteId}
+            data-domains={umami.domains}
+          />
+        )}
       </body>
     </html>
   );
