@@ -28,8 +28,13 @@ export function Hero() {
           </p>
         </Reveal>
         <Reveal trigger="mount" delay={0.24} className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href="#contact">{site.contactLabel}</ButtonLink>
-          <ButtonLink href="#approach" variant="ghost">
+          <ButtonLink href="#contact" data-umami-event="cta-click" data-umami-event-location="hero">{site.contactLabel}</ButtonLink>
+          <ButtonLink
+            href="#approach"
+            variant="ghost"
+            data-umami-event="cta-click"
+            data-umami-event-location="hero-secondary"
+          >
             How I work
             <ArrowDown size={16} weight="bold" aria-hidden />
           </ButtonLink>

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle, WarningCircle } from "@phosphor-icons/react";
+import { trackEvent } from "@/lib/analytics";
 
 // Must match the hidden skeleton form in public/__forms.html, which is what
 // Netlify Forms registers at deploy time (it cannot see JS-rendered forms).
@@ -53,9 +54,11 @@ export function ContactForm() {
       if (!response.ok) throw new Error(`Form submission failed with status ${response.status}`);
       form.reset();
       setStatus("success");
+      trackEvent("contact-submit");
     } catch (error) {
       console.error(error);
       setStatus("error");
+      trackEvent("contact-error");
     }
   }
 
